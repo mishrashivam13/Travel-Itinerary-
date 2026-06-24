@@ -68,22 +68,16 @@ export default function SharedItineraryPage() {
   return (
     <div className="min-h-screen bg-slate-50">
 
-      {/* Sky header */}
-      <div className="relative overflow-hidden" style={{
-        background: 'linear-gradient(180deg,#0369a1 0%,#0ea5e9 30%,#38bdf8 60%,#bae6fd 85%,#f0f9ff 100%)',
-        minHeight: 200,
-      }}>
-        <div className="sun-anim absolute" style={{
-          top: 20, right: '10%',
-          width: 44, height: 44, borderRadius: '50%',
-          background: 'radial-gradient(circle,#fef9c3 0%,#fef08a 50%,rgba(254,240,138,0) 100%)',
+      {/* Photo header */}
+      <div className="relative overflow-hidden" style={{ minHeight: 200 }}>
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+          alt="Shared travel itinerary"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg,rgba(2,28,52,0.88) 0%,rgba(3,90,140,0.72) 55%,rgba(0,50,90,0.62) 100%)',
         }} />
-        <div className="cloud-1 absolute pointer-events-none" style={{ top: '10%', opacity: 0.8 }}>
-          <div className="cloud-shape" style={{ width: 240, height: 72 }} />
-        </div>
-        <div className="cloud-3 absolute pointer-events-none" style={{ top: '48%', opacity: 0.6 }}>
-          <div className="cloud-shape" style={{ width: 160, height: 48 }} />
-        </div>
         <div className="absolute bottom-0 left-0 right-0 h-10"
           style={{ background: 'linear-gradient(to top,#f8fafc,transparent)' }} />
 

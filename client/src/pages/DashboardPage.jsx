@@ -7,10 +7,6 @@ import { useAuth } from '../context/AuthContext';
 import ItineraryCard from '../components/Itinerary/ItineraryCard';
 import ShareModal from '../components/Share/ShareModal';
 
-const MiniCloud = ({ style }) => (
-  <div className="cloud-shape absolute pointer-events-none" style={style} />
-);
-
 export default function DashboardPage() {
   const { user } = useAuth();
   const [itineraries, setItineraries] = useState([]);
@@ -69,29 +65,16 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-slate-50">
 
-      {/* ── Sky header ── */}
-      <div className="relative overflow-hidden" style={{
-        background: 'linear-gradient(180deg,#0369a1 0%,#0ea5e9 32%,#38bdf8 62%,#bae6fd 100%)',
-        minHeight: 200,
-      }}>
-        <div className="sun-anim absolute" style={{
-          top: 24, right: '7%', width: 52, height: 52, borderRadius: '50%',
-          background: 'radial-gradient(circle,#fef9c3 0%,#fef08a 50%,rgba(254,240,138,0) 100%)',
+      {/* ── Photo header ── */}
+      <div className="relative overflow-hidden" style={{ minHeight: 200 }}>
+        <img
+          src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1920&q=80"
+          alt="Travel dashboard"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg,rgba(2,32,58,0.88) 0%,rgba(3,105,161,0.72) 60%,rgba(0,60,100,0.60) 100%)',
         }} />
-        <MiniCloud style={{ top: '15%', left: '-4%', width: 270, height: 82, opacity: 0.85,
-          animation: 'cloud-drift-1 52s linear infinite' }} />
-        <MiniCloud style={{ top: '48%', left: '58%', width: 190, height: 57, opacity: 0.65,
-          animation: 'cloud-drift-2 36s linear 6s infinite' }} />
-        <div className="plane-anim absolute" style={{ top: '36%', left: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <div style={{ width: 110, height: 2, background: 'linear-gradient(to right,transparent,rgba(255,255,255,0.5))', borderRadius: 4 }} />
-            <svg viewBox="0 0 52 20" width={40} height={15}>
-              <path d="M2,10 Q26,10 50,8 L50,10 L50,12 Q26,10 2,10Z" fill="white" opacity="0.85" />
-              <path d="M20,10 L28,3 L32,3 L24,10Z" fill="white" opacity="0.75" />
-              <path d="M42,10 L48,7 L50,7 L46,10Z" fill="white" opacity="0.75" />
-            </svg>
-          </div>
-        </div>
         <div className="absolute bottom-0 left-0 right-0 h-12"
           style={{ background: 'linear-gradient(to top,#f8fafc,transparent)' }} />
 

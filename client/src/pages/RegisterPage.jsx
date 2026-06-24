@@ -134,4 +134,52 @@ export default function RegisterPage() {
                 )}
               </div>
               <div className="relative">
-                <Lock size={14} class
+                <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input type={showPw ? 'text' : 'password'} value={form.password} onChange={set('password')}
+                  placeholder="Min. 6 characters" required minLength={6} className="input pl-10 pr-11" />
+                <button type="button" onClick={() => setShowPw(!showPw)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                  {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
+                </button>
+              </div>
+              {form.password.length > 0 && (
+                <div className="flex gap-1 mt-2">
+                  {[1,2,3,4].map(i => (
+                    <div key={i} className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                      i <= pwStrength ? pwColors[pwStrength] : 'bg-slate-200'
+                    }`} />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button type="submit" disabled={loading}
+              className="w-full py-3.5 rounded-xl font-extrabold text-white text-sm
+                         flex items-center justify-center gap-2 mt-2 disabled:opacity-60
+                         transition-all active:scale-95"
+              style={{ background: 'linear-gradient(135deg,#0369a1,#0891b2)',
+                       boxShadow: loading ? 'none' : '0 8px 28px rgba(3,105,161,0.45)' }}>
+              {loading
+                ? <><div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Creating account…</>
+                : <>Create Account <ArrowRight size={15} /></>}
+            </button>
+          </form>
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200" /></div>
+            <div className="relative flex justify-center">
+              <span className="bg-slate-50 px-3 text-xs text-slate-400 font-medium">Already have an account?</span>
+            </div>
+          </div>
+
+          <Link to="/login"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm
+                       border-2 border-slate-200 text-slate-700 hover:bg-white hover:border-sky-200
+                       hover:text-sky-700 transition-all">
+            Sign in instead →
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
